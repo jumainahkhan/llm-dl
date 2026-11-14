@@ -1,0 +1,13 @@
+[project]
+name = "llm-dl"
+version = "0.1.0"
+description = "Miniproject 2: character-level GPT on Tiny Shakespeare"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "torch>=2.4",
+    "numpy",
+    "matplotlib",
+    "tqdm",
+    "ipykernel",
+    "jupyterlab",
+]

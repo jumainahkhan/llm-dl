@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Data and outputs (dataset is downloaded by the notebook)
+data/
+checkpoints/
+*.pt
+*.pth
+runs/
+
+# Course archive
+*.zip
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
