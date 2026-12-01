@@ -4,8 +4,7 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 
-# Data and outputs (dataset is downloaded by the notebook)
-data/
+# Outputs
 checkpoints/
 *.pt
 *.pth

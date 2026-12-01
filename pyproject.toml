@@ -10,4 +10,5 @@ dependencies = [
     "tqdm",
     "ipykernel",
     "jupyterlab",
+    "gradio>=6.32.0",
 ]
