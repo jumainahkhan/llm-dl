@@ -22,7 +22,7 @@ Pray you, let me have seen your grace.
 
 ## Run
 
-**Colab:** upload the notebook, pick a GPU runtime, Run all.
+**Colab:** upload the notebook, pick a GPU runtime (L4 or better), Run all. The checkpoint is not in the repo, so a fresh runtime trains from scratch (about 23 min on an L4).
 
 **Locally:**
 
@@ -31,7 +31,7 @@ uv sync
 uv run jupyter lab
 ```
 
-To skip training and go straight to the interactive demo, set `TRAIN = False`. This loads `checkpoints/best.pt`.
+If `checkpoints/best.pt` exists, the notebook skips training and loads it, going straight to evaluation and the interactive demo. Set `TRAIN = True` in the Training cell to retrain (this overwrites the checkpoint).
 
 ## Files
 
