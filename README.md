@@ -44,7 +44,7 @@ If you're logged in with `gh`, the notebook downloads the checkpoint on its own.
 gh release download v1-checkpoint -R jumainahkhan/llm-dl -p best.pt -D checkpoints
 ```
 
-Set `TRAIN = True` in the Training cell to retrain (this overwrites the checkpoint), or `DOWNLOAD_CKPT = False` to always train from scratch.
+Set `TRAIN = True` in the Training cell to retrain (each run saves to its own `checkpoints/run_<time>.pt` and `runs/train_log_<time>.txt`, and replaces `checkpoints/best.pt` only when it finishes), or `DOWNLOAD_CKPT = False` to always train from scratch.
 
 ## Files
 
