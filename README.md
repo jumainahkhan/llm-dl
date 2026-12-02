@@ -27,7 +27,9 @@ The marriage of heaven, their war.
 
 ## Run
 
-**Colab:** upload the notebook, pick a GPU runtime (L4 or better), Run all. The checkpoint is not in the repo, so a fresh runtime trains from scratch (about 23 min on an L4).
+The trained weights (341 MB) are not in git. They are attached to the [`v1-checkpoint` release](https://github.com/jumainahkhan/llm-dl/releases/tag/v1-checkpoint), and the notebook downloads them automatically when `checkpoints/best.pt` is missing, then skips training. The repo is private, so the download needs a GitHub login; without one, the notebook trains from scratch instead (about 24 min on an L4).
+
+**Colab:** upload the notebook, pick a GPU runtime (L4 or better), Run all. To use the release instead of training, first add a GitHub token as a secret named `GITHUB_TOKEN` (key icon in the left sidebar) and give the notebook access.
 
 **Locally:**
 
@@ -36,7 +38,13 @@ uv sync
 uv run jupyter lab
 ```
 
-If `checkpoints/best.pt` exists, the notebook skips training and loads it, going straight to evaluation and the interactive demo. Set `TRAIN = True` in the Training cell to retrain (this overwrites the checkpoint).
+If you're logged in with `gh`, the notebook downloads the checkpoint on its own. To fetch it by hand:
+
+```bash
+gh release download v1-checkpoint -R jumainahkhan/llm-dl -p best.pt -D checkpoints
+```
+
+Set `TRAIN = True` in the Training cell to retrain (this overwrites the checkpoint), or `DOWNLOAD_CKPT = False` to always train from scratch.
 
 ## Files
 
