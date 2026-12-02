@@ -6,18 +6,23 @@ Miniproject 2 for Deep Learning (14x050, UNIGE): a character-level GPT trained o
 
 ## Results
 
-85.25M parameters (12 layers, 8 heads, 768-dim), 3,000 steps on a Colab L4 (23 min). Best checkpoint at step 1,250, after which it overfits.
+85.25M parameters (12 layers, 8 heads, 768-dim), 3,000 steps on a Colab L4 (24 min). Best checkpoint at step 1,250, after which it overfits; the full training log is in the notebook.
 
 | Split | Cross-entropy | Perplexity |
 |---|---|---|
-| Train | 1.067 | 2.91 |
-| Validation | 1.502 | 4.49 |
+| Train | 1.069 | 2.91 |
+| Validation | 1.501 | 4.49 |
+
+Sample from the notebook's Generation cell (temperature 0.8, seed 42):
 
 ```
 O God, O God!
 
 GLOUCESTER:
-Pray you, let me have seen your grace.
+Poor grace and distant love! what, whence may be bound,
+will not be roughed with us. I will see with thee
+To be more than this place to understand
+The marriage of heaven, their war.
 ```
 
 ## Run
