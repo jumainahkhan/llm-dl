@@ -13,3 +13,5 @@
 - Moved training into a train_model function so the big and small models train with exactly the same code, schedule and batch order.
 - Ablation on a Colab T4 (11 Dec): big model (85M) test loss 1.76, small model (11M) test loss 1.76. The small one ties with 8x fewer parameters and half the overfitting gap, so the big model is more than this data needs.
 - The small model's best checkpoint was its last step, so it was still improving; the big model's best moved to step 1,200 and scored a bit worse on test than the 3 Dec run, which shows how noisy picking by validation is.
+- Trained the small model a second time with a 3,000-step schedule, since 1,500 was picked for the big model and cut the small one short.
+- Re-ran everything on a Colab L4 (11 Dec): big test 1.74, small 1.74 at 1,500 steps, small 1.72 at 3,000 steps (best at step 2,600). With a schedule that suits it, the small model beats the big one on validation and test in 3.5 min against 9.
