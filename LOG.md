@@ -9,3 +9,7 @@
 - Switched to an 80/10/10 split with a test set, and score validation on the whole split instead of random batches.
 - Re-ran on Colab L4 (3 Dec): best val at step 1,000, 11 min. Test loss 1.73, the number to report.
 - Test is much worse than val because test is a play the model never trained on; the old 1.50 val was partly flattering.
+- Attention now uses PyTorch's fused scaled_dot_product_attention; same losses, and on a T4 a step is 11% faster for the big model and 24% for the small one. No difference on the Mac.
+- Moved training into a train_model function so the big and small models train with exactly the same code, schedule and batch order.
+- Ablation on a Colab T4 (11 Dec): big model (85M) test loss 1.76, small model (11M) test loss 1.76. The small one ties with 8x fewer parameters and half the overfitting gap, so the big model is more than this data needs.
+- The small model's best checkpoint was its last step, so it was still improving; the big model's best moved to step 1,200 and scored a bit worse on test than the 3 Dec run, which shows how noisy picking by validation is.
