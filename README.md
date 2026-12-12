@@ -32,7 +32,7 @@ What we found:
 - **A small model trained a bit longer is probably better.** With 3,000 steps the small model is 0.020 ± 0.011 lower on test (1.9 standard errors) and clearly lower on validation, in about a third of the big model's training time.
 - **The big model is several times larger than the data can use.** In the scaling experiment, every size from 3M to 25M parameters is within 0.02 of the others on the full data, the big model is a little worse, and with less data the best size shrinks to 3M. Halving the data costs about 0.2 in test loss; picking the best size gains only 0.03 to 0.06.
 - **Ensembling helps most.** Averaging three seeds lowers test loss by 0.07 to 0.10, three small models (32M parameters in all) match three big ones, and all six together reach 1.604 (perplexity 4.97, against 5.71 for the big model alone).
-- **Distillation gives the best single model.** A small model trained on the ensemble's predicted probabilities (half weight) and the true characters (half weight) reaches 1.678, 0.044 ± 0.010 better than the plain small model and 0.064 better than the big one. It recovers about a third of the ensemble's gain at the cost of one small model.
+- **Distillation gives the best single model.** A small model trained on the ensemble's predicted probabilities (half weight) and the true characters (half weight) reaches 1.678, 0.044 ± 0.010 better than the plain small model and 0.064 better than the big one. It recovers about a third of the ensemble's gain at the cost of one small model. Training it for 6,000 steps instead of 3,000 lowers validation loss but not test loss beyond noise (0.013 ± 0.014), so 3,000 steps is enough.
 
 We keep the 12-layer model as the main model because it is the configuration the brief asks for. Sample from it (notebook's Generation cell, temperature 0.8, seed 42):
 
@@ -57,7 +57,7 @@ Use a GPU runtime. An L4 or A100 is expected; the numbers above come from a T4, 
 
 - the big model: about 20 min on a T4, 9 on an L4;
 - the two small models for the ablation: about 11 min on a T4;
-- the seeds, scaling, ensemble and distillation sections: about 3 hours on a T4. Set `RUN_EXPERIMENTS = False` to skip them, or `RUN_ABLATION = False` to skip the ablation too.
+- the seeds, scaling, ensemble and distillation sections: about 3.5 hours on a T4. Set `RUN_EXPERIMENTS = False` to skip them, or `RUN_ABLATION = False` to skip the ablation too.
 
 On Colab the notebook mounts Google Drive and keeps `checkpoints/` and `runs/` in a Drive folder `llm-dl`, so if the runtime disconnects, Run all again continues where it stopped. Set `SAVE_TO_DRIVE = False` in the Setup cell to keep everything on the runtime instead.
 
