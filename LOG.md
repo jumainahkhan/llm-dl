@@ -19,3 +19,4 @@
 - Three seeds per model (Colab T4, 11 Dec): test loss moves about ±0.01 with the seed alone, so single-run differences under 0.02 mean nothing. Big and small at 1,500 steps are tied; small at 3,000 steps is probably better (0.020 ± 0.011).
 - Scaling experiment, five sizes on 25/50/100% of the data: from 3M to 25M parameters the test loss is flat on the full data, and with less data the best size drops to 3M. Data matters far more than size.
 - Ensembles were the biggest win: averaging three seeds lowers test loss by 0.07 to 0.10, and all six models together reach 1.604.
+- Distilled the six-model ensemble into one small model (Colab L4, 12 Dec): test loss 1.678 ± 0.007 over three seeds, against 1.722 for the plain small model. Best single model so far; it gets about a third of the ensemble's gain at one model's cost.
