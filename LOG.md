@@ -21,4 +21,3 @@
 - Ensembles were the biggest win: averaging three seeds lowers test loss by 0.07 to 0.10, and all six models together reach 1.604.
 - Distilled the six-model ensemble into one small model (Colab L4, 12 Dec): test loss 1.678 ± 0.007 over three seeds, against 1.722 for the plain small model. Best single model so far; it gets about a third of the ensemble's gain at one model's cost.
 - Trained the distilled student for 6,000 steps (three seeds): validation improves by 0.017, test by 0.013 ± 0.014, which is noise, and the seeds disagree three times as much. 3,000 steps is enough.
-- Small model with a higher learning rate (Jumainah, Colab T4, 11 Dec): peak 1e-3 to 1e-4, 200 warmup, 2,500 steps. Best at step 1,400, test 1.73, so the same quality as 3e-4 in about half the steps. Notebook in experiments/small_model_lr1e-3.ipynb.
